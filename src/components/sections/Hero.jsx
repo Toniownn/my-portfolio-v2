@@ -157,7 +157,7 @@ const Hero = () => {
               </span>
             </a>
             <a
-              href="/CarlAnthonyDayoc_Resume.pdf"
+              href="/Carl_Anthony_Dayoc_Developer_Resume.pdf"
               download
               className="hero-cta flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 group transition-all duration-300"
             >
@@ -212,8 +212,20 @@ const Hero = () => {
               animate={{ y: [0, 6, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             >
-              <svg width="1" height="36" viewBox="0 0 1 36" className="hero-label-muted">
-                <line x1="0.5" y1="0" x2="0.5" y2="36" stroke="currentColor" strokeWidth="1" />
+              <svg
+                width="1"
+                height="36"
+                viewBox="0 0 1 36"
+                className="hero-label-muted"
+              >
+                <line
+                  x1="0.5"
+                  y1="0"
+                  x2="0.5"
+                  y2="36"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                />
               </svg>
             </motion.div>
           </motion.div>
