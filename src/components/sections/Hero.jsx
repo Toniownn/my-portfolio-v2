@@ -79,7 +79,8 @@ const Hero = () => {
           initial={{ opacity: 0, y: "0.35em" }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: EASE }}
-          className="font-condensed text-[clamp(44px,8.5vw,156px)] font-normal uppercase leading-[0.92] tracking-[-0.045em]"
+          // Dark-mode shadow keeps the name >= 3:1 where it meets the bright wall behind the head
+          className="font-condensed text-[clamp(44px,8.5vw,156px)] font-normal uppercase leading-[0.92] tracking-[-0.045em] dark:[text-shadow:0_2px_32px_rgba(22,26,25,0.55)]"
         >
           {siteConfig.heroName.map((line) => (
             <span key={line} className="block">
@@ -127,10 +128,11 @@ const Hero = () => {
           ))}
         </motion.div>
 
-        {/* Bottom-left lines */}
+        {/* Bottom-left lines (from lg: at tablet width they would run into the
+            photo's bright motion-blur edge and lose contrast) */}
         <motion.div
           variants={fade}
-          className="label-mono absolute bottom-[14%] left-6 hidden max-w-[260px] leading-[1.9] md:block md:left-10"
+          className="label-mono absolute bottom-[14%] left-10 hidden max-w-[260px] leading-[1.9] lg:block"
         >
           {heroLabels.bottomLeft.map((line) => (
             <span key={line} className="block">

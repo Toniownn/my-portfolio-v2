@@ -1,133 +1,87 @@
-import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import { Plus } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { experiences, stats, pullQuote } from "@/lib/data";
+import { experiences, sectionCopy } from "@/lib/data";
+import AccentHeading from "@/components/ui/AccentHeading";
 
-const AnimatedNumber = ({ value }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const numericPart = parseInt(value.replace(/[^0-9]/g, ""), 10);
-  const suffix = value.replace(/[0-9]/g, "");
-  const motionVal = useMotionValue(0);
-  const rounded = useTransform(motionVal, (latest) => Math.round(latest));
-
-  useEffect(() => {
-    if (isInView) {
-      animate(motionVal, numericPart, {
-        duration: 1.8,
-        ease: "easeOut",
-      });
-    }
-  }, [isInView, motionVal, numericPart]);
-
-  useEffect(() => {
-    const unsubscribe = rounded.on("change", (v) => {
-      if (ref.current) {
-        ref.current.textContent = `${v}${suffix}`;
-      }
-    });
-    return unsubscribe;
-  }, [rounded, suffix]);
-
-  return <span ref={ref}>0{suffix}</span>;
-};
+const copy = sectionCopy.journey;
 
 const Journey = () => {
   return (
     <motion.section
       id="journey"
-      className="py-28 md:py-36 border-t border-border"
+      aria-labelledby="journey-heading"
+      // on-surface-2 swaps in a slightly deeper ember so small text keeps AA
+      className="on-surface-2 border-t border-border bg-surface-2 py-28 text-foreground md:py-36"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
       variants={staggerContainer}
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        {/* Part A: Pull Quote + Stats */}
-        <motion.div variants={fadeInUp} className="text-center mb-20">
-          <blockquote className="font-serif font-bold italic text-3xl md:text-4xl lg:text-5xl text-foreground leading-tight max-w-4xl mx-auto">
-            &ldquo;{pullQuote}&rdquo;
-          </blockquote>
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <motion.header variants={fadeInUp} className="mb-14 md:mb-20">
+          <p className="label-mono mb-6 text-muted-foreground">{copy.eyebrow}</p>
+          <AccentHeading id="journey-heading" parts={copy.heading} className="text-foreground" />
+        </motion.header>
 
-          {/* Accent line */}
-          <div className="border-b border-foreground/20 w-16 mx-auto my-10" />
-
-          {/* Stats row */}
-          <motion.div
-            variants={staggerContainer}
-            className="grid grid-cols-3 gap-6 max-w-2xl mx-auto"
-          >
-            {stats.map((stat) => (
-              <motion.div key={stat.label} variants={fadeInUp} className="text-center">
-                <span className="font-serif font-bold text-4xl md:text-5xl text-foreground block">
-                  <AnimatedNumber value={stat.number} />
-                </span>
-                <span className="text-xs uppercase tracking-widest text-muted mt-2 block">
-                  {stat.label}
-                </span>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        {/* Part B: Experience Timeline */}
-        <motion.div variants={staggerContainer} className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-3 md:left-[7.5rem] top-0 bottom-0 w-px bg-border" />
-
-          {experiences.map((exp, idx) => (
-            <motion.div
-              key={exp.role + exp.company}
-              variants={fadeInUp}
-              className={`relative flex flex-col md:flex-row gap-4 md:gap-10 ${
-                idx !== experiences.length - 1 ? "pb-12 md:pb-16" : ""
-              }`}
-            >
-              {/* Dot */}
-              <div className="absolute left-3 md:left-[7.5rem] top-1.5 w-2.5 h-2.5 -translate-x-1/2 rounded-full bg-foreground ring-4 ring-background z-10" />
-
-              {/* Date — left of line on md+ */}
-              <div className="pl-8 md:pl-0 md:w-24 md:text-right md:pt-0 shrink-0">
-                <span className="text-xs text-muted font-mono tracking-wide">
+        <ol className="border-t border-border">
+          {experiences.map((exp) => {
+            const [highlight, ...rest] = exp.bullets;
+            return (
+              <motion.li
+                key={exp.role + exp.company}
+                variants={fadeInUp}
+                className="grid gap-4 border-b border-border py-10 md:grid-cols-12 md:gap-8"
+              >
+                <p className="font-editorial text-xl italic text-muted-foreground md:col-span-3">
                   {exp.year}
-                </span>
-              </div>
+                </p>
 
-              {/* Content — right of line */}
-              <div className="pl-8 md:pl-12 flex-1">
-                <h3 className="font-serif font-bold text-xl text-foreground leading-tight">
-                  {exp.role}
-                </h3>
-                <p className="text-sm text-muted mt-0.5">{exp.company}</p>
+                <div className="md:col-span-9">
+                  <h3 className="font-condensed text-[clamp(22px,2.6vw,32px)] font-normal uppercase leading-[1.05] tracking-[-0.04em] text-foreground">
+                    {exp.role}
+                  </h3>
+                  <p className="mt-2 text-[15px] text-ember">{exp.company}</p>
 
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs font-mono px-3 py-1 rounded-full border border-border text-muted"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  <p
+                    className="mt-5 max-w-2xl text-[15px] leading-relaxed text-body [&_strong]:font-medium [&_strong]:text-foreground"
+                    dangerouslySetInnerHTML={{ __html: highlight }}
+                  />
+
+                  <ul className="mt-5 flex flex-wrap gap-1.5">
+                    {exp.tags.map((tag) => (
+                      <li key={tag} className="chip">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {rest.length > 0 && (
+                    <details className="group mt-5 max-w-2xl">
+                      <summary className="label-mono inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+                        <Plus
+                          size={12}
+                          aria-hidden="true"
+                          className="transition-transform duration-300 group-open:rotate-45"
+                        />
+                        {copy.moreLabel}
+                      </summary>
+                      <ul className="mt-2 space-y-2.5 border-l border-border pl-5">
+                        {rest.map((bullet, i) => (
+                          <li
+                            key={i}
+                            className="text-sm leading-relaxed text-body [&_strong]:font-medium [&_strong]:text-foreground"
+                            dangerouslySetInnerHTML={{ __html: bullet }}
+                          />
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                 </div>
-
-                {/* Bullets */}
-                <ul className="mt-4 space-y-2.5">
-                  {exp.bullets.map((bullet, i) => (
-                    <li
-                      key={i}
-                      className="text-sm text-muted leading-relaxed flex gap-2"
-                    >
-                      <span className="text-foreground/40 mt-1 shrink-0">•</span>
-                      <span dangerouslySetInnerHTML={{ __html: bullet }} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+              </motion.li>
+            );
+          })}
+        </ol>
       </div>
     </motion.section>
   );

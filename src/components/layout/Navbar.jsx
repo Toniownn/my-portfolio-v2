@@ -35,7 +35,7 @@ const Navbar = () => {
             <li key={link.label}>
               <a
                 href={link.href}
-                className="link-underline label-mono py-1 text-muted-foreground hover:text-foreground"
+                className="link-underline label-mono inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground"
               >
                 {link.label}
               </a>
