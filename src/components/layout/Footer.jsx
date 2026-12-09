@@ -1,31 +1,21 @@
-import { ArrowUp } from "lucide-react";
 import { sectionCopy } from "@/lib/data";
 import Logo from "@/components/ui/Logo";
 
 const copy = sectionCopy.footer;
 
-const Footer = () => {
-  const scrollToTop = () => {
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-  };
-
-  return (
-    <footer className="border-t border-border bg-background text-foreground">
-      <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between md:px-6">
-        <Logo size={24} />
-        <p className="label-mono text-muted-foreground">{copy.copyright}</p>
-        <button
-          type="button"
-          onClick={scrollToTop}
-          className="link-underline label-mono inline-flex min-h-11 items-center gap-2 text-muted-foreground hover:text-foreground"
-        >
-          {copy.backToTop}
-          <ArrowUp size={12} strokeWidth={1.5} aria-hidden="true" />
-        </button>
-      </div>
-    </footer>
-  );
-};
+/* Continues the sage Contact panel, as in the design */
+const Footer = () => (
+  <footer className="contact-sage">
+    <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-5 pb-12 pt-10 text-[13px] sm:px-10">
+      <span className="inline-flex items-center gap-3">
+        <Logo size={18} />
+        {copy.copyright}
+      </span>
+      <a href="#top" className="inline-flex min-h-11 items-center text-ink">
+        {copy.backToTop}
+      </a>
+    </div>
+  </footer>
+);
 
 export default Footer;

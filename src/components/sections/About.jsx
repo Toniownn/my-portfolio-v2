@@ -46,61 +46,40 @@ const About = () => {
     <motion.section
       id="about"
       aria-labelledby="about-heading"
-      className="border-t border-border py-28 md:py-36 lg:py-44"
+      className="pb-[100px] pt-[120px]"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
       variants={staggerContainer}
     >
-      <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <motion.p variants={fadeInUp} className="label-mono mb-6 text-muted-foreground">
-          {copy.eyebrow}
-        </motion.p>
+      <div className="mx-auto flex max-w-[1400px] flex-wrap gap-16 px-5 sm:px-10">
+        <motion.div variants={fadeInUp} className="flex min-w-0 flex-[1_1_520px] flex-col gap-7">
+          <p className="label-mono m-0 text-muted-foreground">{copy.eyebrow}</p>
+          <AccentHeading
+            id="about-heading"
+            parts={copy.heading}
+            className="text-[clamp(40px,5vw,68px)] leading-[1.02]"
+          />
+        </motion.div>
 
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <motion.div variants={fadeInUp} className="lg:col-span-7">
-            <AccentHeading
-              id="about-heading"
-              parts={copy.heading}
-              className="text-[clamp(2.25rem,5vw,4.5rem)]"
-            />
-          </motion.div>
+        <motion.div variants={fadeInUp} className="flex min-w-0 flex-[1_1_420px] flex-col gap-6 md:pt-11">
+          <p className="m-0 text-[17px] leading-[1.7] text-body">{siteConfig.description}</p>
 
-          <motion.div variants={fadeInUp} className="lg:col-span-5 lg:pt-3">
-            <p className="mb-10 max-w-md text-base leading-relaxed text-body">
-              {siteConfig.description}
-            </p>
+          <blockquote className="m-0 border-l-2 border-ember pl-5 font-editorial text-2xl italic leading-[1.35] text-foreground">
+            &ldquo;{pullQuote}&rdquo;
+          </blockquote>
 
-            <blockquote className="mb-10 max-w-md border-l-2 border-ember pl-5 font-editorial text-2xl italic leading-snug text-foreground">
-              &ldquo;{pullQuote}&rdquo;
-            </blockquote>
-
-            <a
-              href="#contact"
-              className="label-mono inline-flex min-h-11 items-center border border-foreground/50 px-6 transition-colors duration-300 ease-editorial hover:bg-foreground hover:text-background"
-            >
-              {copy.cta}
-            </a>
-          </motion.div>
-        </div>
-
-        {/* Stats: hairline row */}
-        <motion.dl
-          variants={fadeInUp}
-          className="mt-20 grid grid-cols-3 border-t border-border md:mt-28"
-        >
-          {stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              className={`flex flex-col-reverse gap-2 pt-8 ${i > 0 ? "border-l border-border pl-4 md:pl-8" : ""}`}
-            >
-              <dt className="label-mono text-muted-foreground">{stat.label}</dt>
-              <dd className="font-condensed text-[clamp(36px,5vw,52px)] font-normal leading-none tracking-[-0.045em] text-foreground">
-                <AnimatedNumber value={stat.number} />
-              </dd>
-            </div>
-          ))}
-        </motion.dl>
+          <dl className="m-0 mt-3 grid grid-cols-3 gap-4 border-t border-border pt-6">
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse gap-2">
+                <dt className="label-mono text-[13px] text-muted-foreground">{stat.label}</dt>
+                <dd className="m-0 font-condensed text-[52px] font-normal leading-none tracking-[-0.045em] text-foreground">
+                  <AnimatedNumber value={stat.number} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
       </div>
     </motion.section>
   );

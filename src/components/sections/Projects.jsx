@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X, Code } from "lucide-react";
-import { projects, sectionCopy } from "@/lib/data";
+import { projects, sectionCopy, siteConfig } from "@/lib/data";
 import AccentHeading from "@/components/ui/AccentHeading";
 
 const copy = sectionCopy.projects;
@@ -13,10 +13,7 @@ const getImages = (project) =>
 
 const pad2 = (n) => String(n).padStart(2, "0");
 
-const metaLine = (project, index) =>
-  `${copy.projectLabel} ${pad2(index + 1)} / ${project.year || copy.defaultYear} · ${
-    project.category || copy.defaultCategory
-  }`;
+const metaLine = (index) => `${copy.projectLabel} ${pad2(index + 1)}`;
 
 /* ── Carousel (detail modal) ── */
 const ImageCarousel = ({ images, alt }) => {
@@ -134,40 +131,53 @@ const ImageCarousel = ({ images, alt }) => {
 };
 
 /* ── Shared bits ── */
-const TagChips = ({ tags, className = "" }) => (
-  <ul className={`flex flex-wrap gap-1.5 ${className}`}>
+const TagList = ({ tags, size = "md" }) => (
+  <ul
+    className={`m-0 flex list-none flex-wrap p-0 ${size === "md" ? "gap-2 text-[13px]" : "gap-1.5 text-xs"}`}
+  >
     {tags.map((tag) => (
-      <li key={tag} className="chip">
+      <li
+        key={tag}
+        className={`border border-foreground ${size === "md" ? "px-3 py-[5px]" : "px-2.5 py-1"}`}
+      >
         {tag}
       </li>
     ))}
   </ul>
 );
 
-const ProjectLinks = ({ project, variant = "full" }) => {
-  const linkClass =
-    "link-underline label-mono inline-flex min-h-11 items-center gap-1.5 text-foreground hover:text-ember";
-  return (
-    <div className="flex flex-wrap items-center gap-x-7">
-      {project.live && (
-        <a href={project.live} target="_blank" rel="noopener noreferrer" className={linkClass}>
-          {variant === "full" ? copy.liveSite : copy.liveShort}
-          <ArrowUpRight size={12} strokeWidth={1.5} aria-hidden="true" />
-        </a>
-      )}
-      {project.github && (
-        <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
-          {copy.github}
-          <ArrowUpRight size={12} strokeWidth={1.5} aria-hidden="true" />
-        </a>
-      )}
-    </div>
-  );
-};
+/* Square button: mono label + 32px filled icon box, inverts on hover */
+const PillLink = ({ href, label }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group/pill inline-flex items-center gap-3 border border-foreground py-1.5 pl-5 pr-1.5 text-foreground no-underline transition-colors duration-300 ease-editorial hover:bg-foreground hover:text-background"
+  >
+    <span className="label-mono text-[13px]">{label}</span>
+    <span
+      aria-hidden="true"
+      className="flex size-8 items-center justify-center bg-foreground text-background transition-colors duration-300 group-hover/pill:bg-background group-hover/pill:text-foreground"
+    >
+      <ArrowUpRight size={14} strokeWidth={1.5} />
+    </span>
+  </a>
+);
 
-/* Square 1px frame; the image itself opens the details (mouse only — the
-   title button is the keyboard/screen-reader path, so this one is hidden). */
-const ShotFrame = ({ project, onOpen, aspect = "aspect-[4/3]" }) => {
+const TextLink = ({ href, children }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex min-h-11 items-center hover:text-ember"
+  >
+    {children}
+  </a>
+);
+
+/* Square 1px frame; the image opens the details (mouse only — the title
+   button is the keyboard and screen-reader path, so this one is hidden). */
+const ShotFrame = ({ project, onOpen, className = "" }) => {
   const images = getImages(project);
   return (
     <button
@@ -175,14 +185,14 @@ const ShotFrame = ({ project, onOpen, aspect = "aspect-[4/3]" }) => {
       tabIndex={-1}
       aria-hidden="true"
       onClick={onOpen}
-      className={`relative block w-full overflow-hidden border border-border bg-card-hover ${aspect}`}
+      className={`relative block aspect-[16/10] w-full cursor-pointer overflow-hidden border border-border bg-card p-0 ${className}`}
     >
       {images.length > 0 ? (
         <img
           src={images[0]}
           alt=""
           loading="lazy"
-          className="project-shot h-full w-full object-cover object-top"
+          className="project-shot block h-full w-full object-cover object-top"
         />
       ) : (
         <span className="flex h-full w-full items-center justify-center">
@@ -198,7 +208,7 @@ const TitleButton = ({ project, onOpen, className }) => (
     type="button"
     onClick={onOpen}
     aria-label={`${copy.viewDetails}: ${project.name}`}
-    className={`min-h-11 text-left font-condensed font-normal uppercase tracking-[-0.045em] text-foreground transition-colors duration-300 ease-editorial group-hover:text-ember ${className}`}
+    className={`min-h-11 cursor-pointer bg-transparent p-0 text-left font-condensed font-normal uppercase tracking-[-0.045em] text-foreground transition-colors duration-300 group-hover:text-ember ${className}`}
   >
     {project.name}
   </button>
@@ -206,23 +216,22 @@ const TitleButton = ({ project, onOpen, className }) => (
 
 /* ── Featured (large) ── */
 const FeaturedProject = ({ project, onOpen }) => (
-  <motion.article variants={fadeInUp} className="group grid gap-10 lg:grid-cols-12 lg:gap-14">
-    <div className="lg:col-span-8">
-      <ShotFrame project={project} onOpen={onOpen} aspect="aspect-[16/10]" />
+  <motion.article variants={fadeInUp} className="group flex flex-wrap items-center gap-12">
+    <div className="min-w-0 flex-[1.5_1_560px]">
+      <ShotFrame project={project} onOpen={onOpen} />
     </div>
-    <div className="flex flex-col lg:col-span-4">
-      <p className="label-mono mb-5 flex items-center gap-3 text-muted-foreground">
-        <span className="text-ember">{copy.featuredLabel}</span>
-        <span aria-hidden="true">·</span>
-        {metaLine(project, 0)}
-      </p>
-      <h3 className="mb-5">
-        <TitleButton project={project} onOpen={onOpen} className="text-[clamp(40px,5vw,72px)] leading-[0.92]" />
+    <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
+      <span className="label-mono text-muted-foreground">
+        {pad2(1)} — {project.meta}
+      </span>
+      <h3 className="m-0">
+        <TitleButton project={project} onOpen={onOpen} className="text-[clamp(44px,5vw,64px)] leading-[0.95]" />
       </h3>
-      <p className="mb-7 text-[15px] leading-relaxed text-body">{project.description}</p>
-      <TagChips tags={project.tags} className="mb-6" />
-      <div className="mt-auto border-t border-border pt-2">
-        <ProjectLinks project={project} variant="full" />
+      <p className="m-0 text-base leading-[1.7] text-body">{project.summary}</p>
+      <TagList tags={project.tags} />
+      <div className="flex flex-wrap gap-3 pt-1.5">
+        {project.live && <PillLink href={project.live} label={copy.liveSite} />}
+        {project.github && <PillLink href={project.github} label={copy.github} />}
       </div>
     </div>
   </motion.article>
@@ -230,19 +239,21 @@ const FeaturedProject = ({ project, onOpen }) => (
 
 /* ── Grid card ── */
 const ProjectCard = ({ project, index, onOpen }) => (
-  <motion.article
-    variants={fadeInUp}
-    className="group flex flex-col border-b border-r border-border p-5 md:p-8"
-  >
+  <motion.article variants={fadeInUp} className="group flex flex-col gap-[18px]">
     <ShotFrame project={project} onOpen={onOpen} />
-    <p className="label-mono mb-3 mt-6 text-muted-foreground">{metaLine(project, index)}</p>
-    <h3 className="mb-3">
-      <TitleButton project={project} onOpen={onOpen} className="text-[clamp(26px,3vw,36px)] leading-none" />
-    </h3>
-    <p className="mb-5 line-clamp-3 text-[15px] leading-relaxed text-body">{project.description}</p>
-    <TagChips tags={project.tags} className="mb-4" />
-    <div className="mt-auto">
-      <ProjectLinks project={project} variant="short" />
+    <div className="flex items-baseline justify-between gap-3">
+      <h3 className="m-0">
+        <TitleButton project={project} onOpen={onOpen} className="text-[32px] leading-none" />
+      </h3>
+      <span className="label-mono text-[13px] text-muted-foreground">{pad2(index + 1)}</span>
+    </div>
+    <p className="m-0 text-[15px] leading-[1.65] text-body">{project.summary}</p>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <TagList tags={project.tags} size="sm" />
+      <div className="flex gap-[18px] text-sm font-medium">
+        {project.github && <TextLink href={project.github}>{copy.github} ↗</TextLink>}
+        {project.live && <TextLink href={project.live}>{copy.liveShort} ↗</TextLink>}
+      </div>
     </div>
   </motion.article>
 );
@@ -345,7 +356,7 @@ const ProjectDetailModal = ({ projectIndex, onClose, onNavigate }) => {
 
               <div className="mb-10">
                 <p className="label-mono mb-4 text-muted-foreground">
-                  {metaLine(project, projectIndex)}
+                  {metaLine(projectIndex)}
                 </p>
                 <h2
                   id="project-detail-title"
@@ -367,13 +378,16 @@ const ProjectDetailModal = ({ projectIndex, onClose, onNavigate }) => {
                     <p className="mb-3 font-editorial text-lg italic text-muted-foreground">
                       {d.technologies}
                     </p>
-                    <TagChips tags={project.tags} />
+                    <TagList tags={project.tags} />
                   </div>
                   <div>
                     <p className="mb-1 font-editorial text-lg italic text-muted-foreground">
                       {d.links}
                     </p>
-                    <ProjectLinks project={project} variant="full" />
+                    <div className="flex flex-wrap gap-3 pt-2">
+                      {project.live && <PillLink href={project.live} label={copy.liveSite} />}
+                      {project.github && <PillLink href={project.github} label={copy.github} />}
+                    </div>
                   </div>
                 </div>
                 <div className="md:col-span-8">
@@ -403,40 +417,38 @@ const Projects = () => {
       <motion.section
         id="projects"
         aria-labelledby="projects-heading"
-        className="relative border-t border-border py-28 md:py-36"
+        className="mx-auto flex max-w-[1400px] flex-col gap-14 px-5 py-[120px] sm:px-10"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
         variants={staggerContainer}
       >
-        <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <motion.header
-            variants={fadeInUp}
-            className="mb-14 grid gap-8 md:mb-20 md:grid-cols-12 md:items-end"
-          >
-            <div className="md:col-span-8">
-              <p className="label-mono mb-6 flex justify-between text-muted-foreground">
-                {copy.eyebrow}
-              </p>
-              <AccentHeading id="projects-heading" parts={copy.heading} />
-            </div>
-            <p className="max-w-sm text-[15px] leading-relaxed text-body md:col-span-4 md:ml-auto">
-              {copy.intro}
-            </p>
-          </motion.header>
-
-          <FeaturedProject project={featured} onOpen={() => setDetailIndex(0)} />
-
-          <div className="mt-20 grid grid-cols-1 border-l border-t border-border md:mt-28 md:grid-cols-2">
-            {rest.map((project, i) => (
-              <ProjectCard
-                key={project.name}
-                project={project}
-                index={i + 1}
-                onOpen={() => setDetailIndex(i + 1)}
-              />
-            ))}
+        <motion.header variants={fadeInUp} className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-col gap-[18px]">
+            <p className="label-mono m-0 text-muted-foreground">{copy.eyebrow}</p>
+            <AccentHeading id="projects-heading" parts={copy.heading} />
           </div>
+          <a
+            href={siteConfig.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-[15px] font-medium hover:text-ember"
+          >
+            {copy.allOnGithub}
+          </a>
+        </motion.header>
+
+        <FeaturedProject project={featured} onOpen={() => setDetailIndex(0)} />
+
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-x-10 gap-y-12">
+          {rest.map((project, i) => (
+            <ProjectCard
+              key={project.name}
+              project={project}
+              index={i + 1}
+              onOpen={() => setDetailIndex(i + 1)}
+            />
+          ))}
         </div>
       </motion.section>
 

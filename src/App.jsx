@@ -21,9 +21,9 @@ function App() {
           <Hero />
           <About />
           <Services />
+          <Process />
           <Skills />
           <Projects />
-          <Process />
           <Journey />
           <Contact />
         </main>

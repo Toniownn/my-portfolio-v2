@@ -115,8 +115,6 @@
   --lamp-shade: #161a19;
   --lamp-bulb: #ffe3cc;
 
-  /* Nav height, shared with the hero layout */
-  --nav-h: 56px;
 }
 
 /* ── Dark: the wall in shadow ── */
@@ -163,17 +161,6 @@
 
   --lamp-shade: #2a302e;
   --lamp-bulb: #4a514d;
-}
-
-@media (min-width: 640px) {
-  :root {
-    --nav-h: 64px;
-  }
-}
-@media (min-width: 768px) {
-  :root {
-    --nav-h: 80px;
-  }
 }
 
 html {
@@ -282,7 +269,7 @@ html.theme-fade *::after {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
   /* Sits just under the text even when the link is a 44px-tall flex box */
-  background-position: 0 calc(50% + 0.95em);
+  background-position: 0 78%;
   background-size: 0% 1px;
   transition: background-size 0.5s var(--ease-editorial), color 0.3s ease;
 }
@@ -311,24 +298,19 @@ html.theme-fade *::after {
 :root:not(.dark) .lamp-beam {
   opacity: 1;
 }
-.lamp-glow {
-  box-shadow: 0 0 22px 10px rgba(255, 227, 204, 0.75);
-}
 .lamp-beam {
-  clip-path: polygon(41% 0, 59% 0, 100% 100%, 0 100%);
-  /* Falls off quickly so small text the cone passes over keeps AA contrast */
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
   background: linear-gradient(
     to bottom,
-    rgba(255, 214, 184, 0.42) 0%,
-    rgba(255, 214, 184, 0.2) 22%,
-    rgba(255, 214, 184, 0.07) 55%,
+    rgba(255, 214, 184, 0.42),
+    rgba(255, 214, 184, 0.08) 60%,
     rgba(255, 214, 184, 0) 100%
   );
 }
 
 /* ── Project screenshots ── */
 .project-shot {
-  filter: grayscale(0.55);
+  filter: grayscale(0.55) contrast(1.04);
   transition:
     filter 0.6s var(--ease-editorial),
     transform 0.9s var(--ease-editorial);

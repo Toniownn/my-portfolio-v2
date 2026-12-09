@@ -1,12 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import {
-  skills,
-  skillCategories,
-  alsoWorkedWith,
-  sectionCopy,
-} from "@/lib/data";
+import { skills, skillCategories, alsoWorkedWith, sectionCopy } from "@/lib/data";
 import AccentHeading from "@/components/ui/AccentHeading";
 import { cn } from "@/lib/utils";
 
@@ -29,41 +24,40 @@ const SkillCell = ({ skill }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25, ease: EASE }}
-      className="group flex flex-col border-b border-r border-border bg-card p-5 sm:min-h-[248px] sm:p-6transition-colors duration-300 ease-editorial hover:bg-card-hover"
+      className="group flex flex-col gap-3.5 border-b border-r border-border bg-card p-[22px] transition-colors duration-300 hover:bg-card-hover"
     >
-      <div className="flex items-center justify-between gap-4">
-        <span className="label-mono flex items-center gap-2 text-muted-foreground">
-          <span
-            aria-hidden="true"
-            className="size-2 shrink-0 ring-1 ring-foreground/25"
-            style={{ backgroundColor: skill.color }}
-          />
-          {skill.category}
+      <div className="flex items-center justify-between">
+        <span className="inline-flex items-center gap-2">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+            <circle cx="6" cy="6" r="6" fill={skill.color} />
+          </svg>
+          <span className="label-mono text-xs text-muted-foreground">{skill.category}</span>
         </span>
-        <span className="label-mono text-muted-foreground">
-          {places} {places === 1 ? copy.placeSingular : copy.placePlural}
-        </span>
+        {!skill.noCount && (
+          <span className="text-xs text-muted-foreground">
+            {places} {places === 1 ? copy.placeSingular : copy.placePlural}
+          </span>
+        )}
       </div>
 
-      <h3 className="mt-6 sm:mt-10 font-condensed text-[30px] font-normal uppercase leading-none tracking-[-0.045em] text-foreground transition-colors duration-300 ease-editorial group-hover:text-ember">
+      <h3 className="m-0 font-condensed text-[30px] font-normal uppercase leading-none tracking-[-0.045em] transition-colors duration-300 group-hover:text-ember">
         {skill.name}
       </h3>
 
-      <div className="mt-auto pt-5 sm:pt-8">
-        <p className="mb-2.5 font-editorial text-[15px] italic text-muted-foreground">
+      <div className="flex flex-col gap-2">
+        <span className="font-editorial text-[15px] italic text-muted-foreground">
           {copy.usedInLabel}
-        </p>
-        {places > 0 ? (
-          <ul className="flex flex-wrap gap-1.5">
-            {skill.usedIn.map((place) => (
-              <li key={place} className="chip">
-                {place}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="label-mono text-muted-foreground">{copy.emptyUsedIn}</p>
-        )}
+        </span>
+        <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+          {skill.usedIn.map((place) => (
+            <li
+              key={place}
+              className="border border-border px-2 py-1 font-mono text-[10.5px] uppercase tracking-[0.06em] text-body"
+            >
+              {place}
+            </li>
+          ))}
+        </ul>
       </div>
     </motion.li>
   );
@@ -92,32 +86,31 @@ const Skills = () => {
     <motion.section
       id="skills"
       aria-labelledby="skills-heading"
-      className="border-t border-border py-28 md:py-36"
+      className="border-y border-border bg-card"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
       variants={staggerContainer}
     >
-      <div className="mx-auto max-w-7xl px-4 md:px-6">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-10 px-5 py-[110px] sm:px-10">
         <motion.header
           variants={fadeInUp}
-          className="mb-12 grid gap-8 md:mb-14 md:grid-cols-12 md:items-end"
+          className="flex flex-wrap items-end justify-between gap-6"
         >
-          <div className="md:col-span-8">
-            <p className="label-mono mb-6 text-muted-foreground">{copy.eyebrow}</p>
+          <div className="flex flex-col gap-[18px]">
+            <p className="label-mono m-0 text-muted-foreground">{copy.eyebrow}</p>
             <AccentHeading id="skills-heading" parts={copy.heading} />
           </div>
-          <p className="max-w-sm text-[15px] leading-relaxed text-body md:col-span-4 md:ml-auto">
+          <p className="m-0 max-w-[400px] text-base leading-relaxed text-body">
             {copy.intro.replace("{count}", skills.length)}
           </p>
         </motion.header>
 
-        {/* Filter row */}
         <motion.div
           variants={fadeInUp}
           role="tablist"
           aria-label={copy.filterLabel}
-          className="mb-8 flex flex-wrap gap-2"
+          className="flex flex-wrap gap-2.5"
         >
           {filters.map((filter, i) => {
             const selected = filter === active;
@@ -134,28 +127,24 @@ const Skills = () => {
                 onClick={() => setActive(filter)}
                 onKeyDown={(e) => onTabKeyDown(e, i)}
                 className={cn(
-                  "label-mono inline-flex min-h-11 items-center gap-2 border px-4 transition-colors duration-300 ease-editorial",
-                  selected
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                  "inline-flex min-h-11 cursor-pointer items-center gap-2.5 border border-foreground px-[18px] text-sm font-medium transition-colors duration-300 hover:bg-foreground hover:text-background",
+                  selected ? "bg-foreground text-background" : "bg-transparent text-foreground"
                 )}
               >
                 {filter}
-                <span className={selected ? "opacity-70" : "opacity-80"}>
-                  {String(countFor(filter)).padStart(2, "0")}
-                </span>
+                <span className="text-xs opacity-70">{countFor(filter)}</span>
               </button>
             );
           })}
         </motion.div>
 
-        {/* Hairline table: container draws top/left, cells draw right/bottom */}
+        {/* 1px gap over the hairline colour reads as one table */}
         <motion.ul
           id="skills-panel"
           role="tabpanel"
           aria-labelledby={tabId(active)}
           variants={fadeInUp}
-          className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] border-l border-t border-border"
+          className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(250px,1fr))] border-l border-t border-border bg-card p-0"
         >
           <AnimatePresence mode="popLayout" initial={false}>
             {visible.map((skill) => (
@@ -164,15 +153,13 @@ const Skills = () => {
           </AnimatePresence>
         </motion.ul>
 
-        <motion.p
+        <motion.div
           variants={fadeInUp}
-          className="mt-12 border-t border-border pt-6 text-[15px] leading-relaxed"
+          className="flex flex-wrap items-baseline gap-x-4 gap-y-2.5 border-t border-border pt-2"
         >
-          <span className="mr-2 font-editorial text-[17px] italic text-muted-foreground">
-            {copy.alsoLabel}
-          </span>
-          <span className="label-mono text-body">{alsoWorkedWith.join(" · ")}</span>
-        </motion.p>
+          <span className="label-mono text-[13px] text-muted-foreground">{copy.alsoLabel}</span>
+          <span className="text-[15px] leading-[1.8] text-body">{alsoWorkedWith.join(" · ")}</span>
+        </motion.div>
       </div>
     </motion.section>
   );
