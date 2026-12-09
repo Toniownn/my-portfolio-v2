@@ -1,94 +1,70 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
-import { useTheme } from "@/lib/ThemeContext";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/data";
 import Logo from "@/components/ui/Logo";
+import LampToggle from "@/components/ui/LampToggle";
 
 const navLinks = siteConfig.navLinks;
+const EASE = [0.2, 0.7, 0.2, 1];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const textColor = scrolled
-    ? "text-foreground"
-    : theme === "dark" ? "text-white" : "text-foreground";
-  const mutedColor = scrolled
-    ? "text-muted hover:text-foreground"
-    : theme === "dark" ? "text-white/70 hover:text-white" : "text-foreground/60 hover:text-foreground";
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "bg-background/90 backdrop-blur-md" : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between h-14 sm:h-16 md:h-20">
-        {/* Logo */}
+    <nav aria-label="Main" className="fixed inset-x-0 top-0 z-50 text-foreground">
+      {/* Background on its own layer: a backdrop-filter on <nav> itself would
+          trap the fixed mobile overlay inside the bar. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 border-b border-border bg-nav-bg backdrop-blur-md"
+      />
+
+      <div className="relative mx-auto flex h-(--nav-h) max-w-[1400px] items-center justify-between px-4 sm:px-6 md:px-10">
         <a
           href="#"
-          className={`transition-colors duration-300 ${textColor}`}
+          aria-label={siteConfig.menuLabels.home}
+          className="flex min-h-11 items-center"
         >
           <Logo size={28} />
         </a>
 
-        {/* Center nav links */}
-        <div className="hidden lg:flex items-center gap-10">
+        {/* Centre links */}
+        <ul className="hidden items-center gap-10 lg:flex">
           {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className={`text-[13px] uppercase tracking-[0.15em] font-sans transition-colors duration-300 ${mutedColor}`}
-            >
-              {link.label}
-            </a>
+            <li key={link.label}>
+              <a
+                href={link.href}
+                className="link-underline label-mono py-1 text-muted-foreground hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        {/* Right side */}
-        <div className="flex items-center gap-1 sm:gap-4">
-          {/* CTA — desktop */}
+        <div className="flex items-center gap-2">
           <a
             href="#contact"
-            className={`hidden lg:inline-flex items-center gap-2 text-[13px] uppercase tracking-[0.12em] font-sans border rounded-full px-5 py-2 transition-all duration-300 ${
-              scrolled
-                ? "text-foreground border-foreground/25 hover:bg-foreground hover:text-background"
-                : theme === "dark"
-                  ? "text-white border-white/25 hover:bg-white hover:text-black"
-                  : "text-foreground border-foreground/25 hover:bg-foreground hover:text-background"
-            }`}
+            className="label-mono hidden min-h-11 items-center gap-2 border border-foreground/40 px-5 transition-colors duration-300 ease-editorial hover:bg-foreground hover:text-background lg:inline-flex"
           >
-            Contact Me
-            <ArrowUpRight size={14} />
+            {siteConfig.navCta}
+            <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
           </a>
 
-          {/* Theme toggle */}
           <button
-            onClick={toggleTheme}
-            className={`p-2 transition-colors duration-300 ${mutedColor}`}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-
-          {/* Mobile hamburger */}
-          <button
-            className={`lg:hidden p-2 transition-colors duration-300 ${textColor}`}
+            type="button"
+            className="flex size-11 items-center justify-center lg:hidden"
             onClick={() => setIsOpen(true)}
-            aria-label="Open menu"
+            aria-label={siteConfig.menuLabels.open}
+            aria-expanded={isOpen}
           >
-            <Menu size={24} />
+            <Menu size={22} strokeWidth={1.5} />
           </button>
         </div>
       </div>
+
+      <LampToggle />
 
       {/* Mobile overlay */}
       <AnimatePresence>
@@ -97,42 +73,50 @@ const Navbar = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 bg-background flex flex-col items-center justify-center"
+            transition={{ duration: 0.3, ease: EASE }}
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background"
           >
             <button
-              className="absolute top-5 right-6 text-foreground p-2"
+              type="button"
+              className="absolute right-4 top-2 flex size-11 items-center justify-center text-foreground sm:right-6"
               onClick={() => setIsOpen(false)}
-              aria-label="Close menu"
+              aria-label={siteConfig.menuLabels.close}
             >
-              <X size={24} />
+              <X size={22} strokeWidth={1.5} />
             </button>
-            <div className="flex flex-col items-center gap-8">
+            <ul className="flex flex-col items-center gap-6">
               {navLinks.map((link, i) => (
-                <motion.a
+                <motion.li
                   key={link.label}
-                  href={link.href}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.08 }}
-                  className="text-2xl uppercase tracking-[0.15em] text-foreground hover:text-muted transition-colors"
+                  transition={{ delay: i * 0.06, ease: EASE }}
+                >
+                  <a
+                    href={link.href}
+                    className="font-condensed text-4xl uppercase tracking-[-0.04em] text-foreground transition-colors hover:text-ember"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                </motion.li>
+              ))}
+              <motion.li
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: navLinks.length * 0.06, ease: EASE }}
+                className="mt-4"
+              >
+                <a
+                  href="#contact"
+                  className="label-mono inline-flex min-h-11 items-center gap-2 border border-foreground/40 px-6 transition-colors hover:bg-foreground hover:text-background"
                   onClick={() => setIsOpen(false)}
                 >
-                  {link.label}
-                </motion.a>
-              ))}
-              <motion.a
-                href="#contact"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: navLinks.length * 0.08 }}
-                className="inline-flex items-center gap-2 text-lg uppercase tracking-[0.12em] border border-foreground/30 rounded-full px-6 py-2.5 hover:bg-foreground hover:text-background transition-all"
-                onClick={() => setIsOpen(false)}
-              >
-                Contact Me
-                <ArrowUpRight size={16} />
-              </motion.a>
-            </div>
+                  {siteConfig.navCta}
+                  <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              </motion.li>
+            </ul>
           </motion.div>
         )}
       </AnimatePresence>
