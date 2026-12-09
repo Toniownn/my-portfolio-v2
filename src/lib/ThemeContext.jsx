@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect, useRef } from "react";
 
 const ThemeContext = createContext();
 
@@ -9,6 +9,7 @@ export function ThemeProvider({ children }) {
     }
     return "dark";
   });
+  const fadeTimer = useRef(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -21,6 +22,18 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   const toggleTheme = () => {
+    // Cross-fade colours for the length of the switch only, so ordinary
+    // hover transitions keep their own timing. Skipped under reduced motion.
+    const root = document.documentElement;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) {
+      root.classList.add("theme-fade");
+      window.clearTimeout(fadeTimer.current);
+      fadeTimer.current = window.setTimeout(
+        () => root.classList.remove("theme-fade"),
+        700
+      );
+    }
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
