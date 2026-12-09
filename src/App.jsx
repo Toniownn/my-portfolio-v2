@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "@/lib/ThemeContext";
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
@@ -13,18 +14,23 @@ import Footer from "@/components/layout/Footer";
 function App() {
   return (
     <ThemeProvider>
-      <main className="bg-background text-foreground min-h-screen overflow-x-hidden">
+      {/* "user" = honour prefers-reduced-motion for every Framer animation */}
+      <MotionConfig reducedMotion="user">
         <Navbar />
-        <Hero />
-        <About />
-        <Services />
-        <TechStack />
-        <Projects />
-        <Process />
-        <Journey />
-        <Contact />
+        <main className="bg-background text-foreground min-h-screen overflow-x-hidden">
+          <Hero />
+          <About />
+          <Services />
+          <TechStack />
+          <Projects />
+          <Process />
+          <Journey />
+          <Contact />
+        </main>
         <Footer />
-      </main>
+        {/* Film grain over the whole page */}
+        <div className="grain" aria-hidden="true" />
+      </MotionConfig>
     </ThemeProvider>
   );
 }

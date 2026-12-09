@@ -4,11 +4,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ── Sage Noir type + motion ── */
 @theme {
-  --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-condensed: "Oswald", "Arial Narrow", sans-serif;
-  --font-editorial: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-condensed: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @theme inline {
@@ -19,6 +22,13 @@
   --color-card: var(--card);
   --color-card-hover: var(--card-hover);
   --color-border: var(--border);
+  --color-ember: var(--ember);
+  --color-body: var(--body);
+  --color-surface-2: var(--surface-2);
+  --color-nav-bg: var(--nav-bg);
+  --color-hero-ink: var(--hero-ink);
+  --color-sage: var(--sage);
+  --color-ink: var(--ink);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -53,77 +63,117 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* ── Light: the lit wall ── */
 :root {
-  --hero-bg: #bbb7b0;
-  --background: #f5f0eb;
-  --foreground: #2c2420;
-  --card: #ede6dd;
-  --card-foreground: #2c2420;
-  --card-hover: #e5ddd3;
-  --popover: #f5f0eb;
-  --popover-foreground: #2c2420;
-  --primary: #2c2420;
-  --primary-foreground: #f5f0eb;
-  --secondary: #ede6dd;
-  --secondary-foreground: #2c2420;
-  --muted: #e5ddd3;
-  --muted-foreground: #8a7e72;
-  --accent: #ede6dd;
-  --accent-foreground: #2c2420;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #d4c9bb;
-  --input: #d4c9bb;
-  --ring: #8a7e72;
-  --chart-1: #2c2420;
-  --chart-2: #8a7e72;
-  --chart-3: #a89a8c;
-  --chart-4: #d4c9bb;
-  --chart-5: #e5ddd3;
-  --radius: 0.625rem;
-  --sidebar: #ede6dd;
-  --sidebar-foreground: #2c2420;
-  --sidebar-primary: #2c2420;
-  --sidebar-primary-foreground: #f5f0eb;
-  --sidebar-accent: #e5ddd3;
-  --sidebar-accent-foreground: #2c2420;
-  --sidebar-border: #d4c9bb;
-  --sidebar-ring: #8a7e72;
+  --hero-bg: radial-gradient(ellipse 62% 72% at 50% 56%, #d2d6cd 0%, #b5bbb1 45%, #97a094 100%);
+  --hero-ink: #161a19;
+  --background: #e3e6df;
+  --foreground: #161a19;
+  --body: #3b433e;
+  --card: #eceee8;
+  --card-foreground: #161a19;
+  --card-hover: #f6f7f3;
+  --surface-2: #d3d8cf;
+  --nav-bg: rgba(227, 230, 223, 0.82);
+  --ember: #9c4e26;
+  /* Ember darkened just enough for small text on --surface-2 (4.5:1) */
+  --ember-on-surface: #86411f;
+  --popover: #eceee8;
+  --popover-foreground: #161a19;
+  --primary: #161a19;
+  --primary-foreground: #e3e6df;
+  --secondary: #d3d8cf;
+  --secondary-foreground: #161a19;
+  --muted: #d3d8cf;
+  --muted-foreground: #535c56;
+  --accent: #d3d8cf;
+  --accent-foreground: #161a19;
+  --destructive: #a3341f;
+  --border: rgba(22, 26, 25, 0.14);
+  --input: rgba(22, 26, 25, 0.14);
+  --ring: #9c4e26;
+  --chart-1: #161a19;
+  --chart-2: #535c56;
+  --chart-3: #9c4e26;
+  --chart-4: #97a094;
+  --chart-5: #d3d8cf;
+  --radius: 0;
+  --sidebar: #eceee8;
+  --sidebar-foreground: #161a19;
+  --sidebar-primary: #161a19;
+  --sidebar-primary-foreground: #e3e6df;
+  --sidebar-accent: #d3d8cf;
+  --sidebar-accent-foreground: #161a19;
+  --sidebar-border: rgba(22, 26, 25, 0.14);
+  --sidebar-ring: #9c4e26;
+
+  /* Fixed palette (same in both modes) */
+  --sage: #8a8f85;
+  --ink: #161a19;
+
+  /* Lamp */
+  --lamp-shade: #161a19;
+  --lamp-bulb: #ffe3cc;
+
+  /* Nav height, shared with the hero layout */
+  --nav-h: 56px;
 }
 
+/* ── Dark: the wall in shadow ── */
 .dark {
-  --hero-bg: #3a3228;
-  --background: #1a1612;
-  --foreground: #f5f0eb;
-  --card: #241f1a;
-  --card-foreground: #f5f0eb;
-  --card-hover: #2e2822;
-  --popover: #241f1a;
-  --popover-foreground: #f5f0eb;
-  --primary: #f5f0eb;
-  --primary-foreground: #1a1612;
-  --secondary: #2e2822;
-  --secondary-foreground: #f5f0eb;
-  --muted: #2e2822;
-  --muted-foreground: #a89a8c;
-  --accent: #2e2822;
-  --accent-foreground: #f5f0eb;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #3a3228;
-  --input: #3a3228;
-  --ring: #a89a8c;
-  --chart-1: #f5f0eb;
-  --chart-2: #a89a8c;
-  --chart-3: #8a7e72;
-  --chart-4: #5a4f45;
-  --chart-5: #3a3228;
-  --sidebar: #241f1a;
-  --sidebar-foreground: #f5f0eb;
-  --sidebar-primary: #f5f0eb;
-  --sidebar-primary-foreground: #1a1612;
-  --sidebar-accent: #2e2822;
-  --sidebar-accent-foreground: #f5f0eb;
-  --sidebar-border: #3a3228;
-  --sidebar-ring: #a89a8c;
+  --hero-bg: radial-gradient(ellipse 60% 70% at 50% 58%, #848a80 0%, #5f665f 42%, #2e3533 100%);
+  --hero-ink: #ece8e1;
+  --background: #1c2120;
+  --foreground: #ece8e1;
+  --body: #b9bfb8;
+  --card: #1f2523;
+  --card-foreground: #ece8e1;
+  --card-hover: #262c2a;
+  --surface-2: #252b29;
+  --nav-bg: rgba(28, 33, 32, 0.78);
+  --ember: #f0b08f;
+  --ember-on-surface: #f0b08f;
+  --popover: #1f2523;
+  --popover-foreground: #ece8e1;
+  --primary: #ece8e1;
+  --primary-foreground: #1c2120;
+  --secondary: #252b29;
+  --secondary-foreground: #ece8e1;
+  --muted: #252b29;
+  --muted-foreground: #9aa39c;
+  --accent: #252b29;
+  --accent-foreground: #ece8e1;
+  --destructive: #f0907a;
+  --border: rgba(236, 232, 225, 0.12);
+  --input: rgba(236, 232, 225, 0.12);
+  --ring: #f0b08f;
+  --chart-1: #ece8e1;
+  --chart-2: #9aa39c;
+  --chart-3: #f0b08f;
+  --chart-4: #5f665f;
+  --chart-5: #252b29;
+  --sidebar: #1f2523;
+  --sidebar-foreground: #ece8e1;
+  --sidebar-primary: #ece8e1;
+  --sidebar-primary-foreground: #1c2120;
+  --sidebar-accent: #252b29;
+  --sidebar-accent-foreground: #ece8e1;
+  --sidebar-border: rgba(236, 232, 225, 0.12);
+  --sidebar-ring: #f0b08f;
+
+  --lamp-shade: #2a302e;
+  --lamp-bulb: #4a514d;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --nav-h: 64px;
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --nav-h: 80px;
+  }
 }
 
 html {
@@ -146,123 +196,163 @@ body {
   html {
     @apply font-sans;
   }
+
+  /* One visible focus ring everywhere */
+  :focus-visible {
+    outline: 2px solid var(--ember);
+    outline-offset: 3px;
+  }
 }
 
-@keyframes bounce-down {
-  0%, 100% {
-    transform: translateY(0);
+/* Theme cross-fade. ThemeContext adds .theme-fade to <html> for the
+   duration of a switch (never under reduced motion), so ordinary hovers
+   keep their own timing. */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition-property: background-color, color, border-color, fill, stroke !important;
+  transition-duration: 0.6s !important;
+  transition-timing-function: ease !important;
+}
+
+/* ── Small type utilities ── */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+/* ── Film grain ── */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* ── Hero ── */
+.hero-photo-mask {
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 16%),
+    linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 16%),
+    linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
   50% {
-    transform: translateY(8px);
+    opacity: 0.45;
+    transform: scale(0.8);
   }
 }
-
-.animate-bounce-down {
-  animation: bounce-down 2s ease-in-out infinite;
+.animate-pulse-slow {
+  animation: pulse-slow 2.8s var(--ease-editorial) infinite;
 }
 
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* ── Nav link underline (grows left → right) ── */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.5s var(--ease-editorial), color 0.3s ease;
 }
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 25s linear infinite;
+/* ── Pendant lamp ── */
+.lamp-shade {
+  fill: var(--lamp-shade);
+  stroke: var(--foreground);
 }
-
-.marquee-track:hover {
-  animation-play-state: paused;
+.lamp-bulb {
+  fill: var(--lamp-bulb);
 }
-
-/* Editorial font utility for hero labels */
-.font-editorial {
-  font-family: var(--font-editorial);
+/* Glow and light cone exist only with the lights on (light mode).
+   Driven by CSS rather than inline opacity so reduced-motion overrides
+   can never force them visible in dark mode. */
+.lamp-glow,
+.lamp-beam {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-editorial);
 }
-
-/* ── Hero theme-aware colors ── */
-/* Light mode: dark text on beige hero-bg */
-.hero-heading {
-  color: var(--foreground);
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
-}
-.hero-label {
-  color: var(--foreground);
-  opacity: 0.75;
-}
-.hero-label-strong {
-  color: var(--foreground);
-  opacity: 0.9;
-}
-.hero-label-muted {
-  color: var(--foreground);
-  opacity: 0.6;
-}
-.hero-cta {
-  border: 1.5px solid color-mix(in srgb, var(--foreground) 50%, transparent);
-}
-.hero-cta:hover {
-  background: color-mix(in srgb, var(--foreground) 12%, transparent);
-}
-.hero-cta-icon {
-  border: 1.5px solid color-mix(in srgb, var(--foreground) 55%, transparent);
-  color: var(--foreground);
-  opacity: 0.85;
-}
-.hero-cta:hover .hero-cta-icon {
-  border-color: var(--foreground);
+:root:not(.dark) .lamp-glow,
+:root:not(.dark) .lamp-beam {
   opacity: 1;
 }
-
-/* Dark mode: light text on dark hero-bg */
-.dark .hero-heading {
-  color: #fff;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
+.lamp-glow {
+  box-shadow: 0 0 22px 10px rgba(255, 227, 204, 0.75);
 }
-.dark .hero-label {
-  color: #fff;
-  opacity: 0.75;
-}
-.dark .hero-label-strong {
-  color: #fff;
-  opacity: 0.9;
-}
-.dark .hero-label-muted {
-  color: #fff;
-  opacity: 0.55;
-}
-.dark .hero-cta {
-  border-color: rgba(255, 255, 255, 0.4);
-}
-.dark .hero-cta:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-.dark .hero-cta-icon {
-  border-color: rgba(255, 255, 255, 0.5);
-  color: #fff;
-  opacity: 0.85;
-}
-.dark .hero-cta:hover .hero-cta-icon {
-  border-color: #fff;
-  color: #fff;
-  opacity: 1;
+.lamp-beam {
+  clip-path: polygon(41% 0, 59% 0, 100% 100%, 0 100%);
+  /* Falls off quickly so small text the cone passes over keeps AA contrast */
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 214, 184, 0.42) 0%,
+    rgba(255, 214, 184, 0.2) 22%,
+    rgba(255, 214, 184, 0.07) 55%,
+    rgba(255, 214, 184, 0) 100%
+  );
 }
 
+/* ── Project screenshots ── */
+.project-shot {
+  filter: grayscale(0.55);
+  transition:
+    filter 0.6s var(--ease-editorial),
+    transform 0.9s var(--ease-editorial);
+}
+.group:hover .project-shot {
+  filter: grayscale(0);
+  transform: scale(1.025);
+}
 
-/* Reduced-motion: keep content visible, disable animations */
+/* ── Experience: ember on the darker light-mode surface ── */
+.on-surface-2 {
+  --ember: var(--ember-on-surface);
+}
+
+/* ── Contact: flat sage in both modes ── */
+.contact-sage {
+  --border: rgba(22, 26, 25, 0.35);
+  background-color: var(--sage);
+  color: var(--ink);
+}
+.contact-sage :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* Reduced motion: no loops, swings, rises or fades */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -277,5 +367,9 @@ body {
   [style*="opacity"] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .group:hover .project-shot {
+    transform: none;
   }
 }

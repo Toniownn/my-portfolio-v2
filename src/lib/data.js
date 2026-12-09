@@ -37,6 +37,10 @@ export const siteConfig = {
   heroIntro:
     "Full-stack developer building web and mobile experiences across React, Next.js, Node, Spring Boot, and Flutter.",
   heroHeadline: "I BUILD APPLICATIONS THAT BRING YOUR IDEAS TO LIFE",
+  // Hero name, one entry per line
+  heroName: ["Carl Anthony", "Dayoc"],
+  navCta: "Contact me",
+  menuLabels: { open: "Open menu", close: "Close menu", home: "Back to top" },
   navLinks: [
     { label: "Services", href: "#services" },
     { label: "Projects", href: "#projects" },
@@ -104,31 +108,60 @@ export const projects = [
   },
 ];
 
+// Order here is the filter-row order
+export const skillCategories = [
+  "Frontend",
+  "Backend",
+  "Mobile",
+  "Databases",
+  "Languages",
+  "Tools",
+];
+
+// Projects every core tool touched (used for Git / GitHub)
+const everyProject = ["Jaroché", "Tic-Tac-Toe", "Ka-Pow", "Ping Pong", "Note App"];
+
 export const skills = [
   // Frontend
-  { name: "React", color: "#61DAFB", icon: "SiReact" },
-  { name: "Next.js", color: "#333333", icon: "SiNextdotjs" },
-  { name: "Tailwind", color: "#06B6D4", icon: "SiTailwindcss" },
-  { name: "HTML5", color: "#E34F26", icon: "SiHtml5" },
-  { name: "CSS3", color: "#2965F1", icon: "SiCss" },
+  { name: "React", color: "#61DAFB", icon: "SiReact", category: "Frontend", usedIn: ["Jaroché", "Ka-Pow", "Note App", "Tic-Tac-Toe", "Telpro"] },
+  { name: "Next.js", color: "#000000", icon: "SiNextdotjs", category: "Frontend", usedIn: ["Jaroché", "BigBlue Logistics"] },
+  { name: "Tailwind", color: "#06B6D4", icon: "SiTailwindcss", category: "Frontend", usedIn: ["Jaroché", "Ka-Pow", "Note App"] },
+  { name: "HTML5", color: "#E34F26", icon: "SiHtml5", category: "Frontend", usedIn: ["Ping Pong", "Tic-Tac-Toe", "CTU Library"] },
+  { name: "CSS3", color: "#2965F1", icon: "SiCss", category: "Frontend", usedIn: ["Ping Pong", "Tic-Tac-Toe", "CTU Library"] },
   // Backend
-  { name: "Node.js", color: "#339933", icon: "SiNodedotjs" },
-  { name: "Express", color: "#555555", icon: "SiExpress" },
-  { name: "Spring Boot", color: "#6DB33F", icon: "SiSpringboot" },
+  { name: "Node.js", color: "#339933", icon: "SiNodedotjs", category: "Backend", usedIn: ["Jaroché API", "Telpro"] },
+  { name: "Express", color: "#555555", icon: "SiExpress", category: "Backend", usedIn: ["Jaroché API", "Telpro"] },
+  { name: "Spring Boot", color: "#6DB33F", icon: "SiSpringboot", category: "Backend", usedIn: ["BigBlue Logistics"] },
   // Mobile
-  { name: "Flutter", color: "#02569B", icon: "SiFlutter" },
-  { name: "Dart", color: "#0175C2", icon: "SiDart" },
+  { name: "Flutter", color: "#02569B", icon: "SiFlutter", category: "Mobile", usedIn: ["BigBlue Logistics"] },
+  { name: "Dart", color: "#0175C2", icon: "SiDart", category: "Mobile", usedIn: ["BigBlue Logistics"] },
   // Databases
-  { name: "MongoDB", color: "#47A248", icon: "SiMongodb" },
-  { name: "MySQL", color: "#4479A1", icon: "SiMysql" },
-  { name: "PostgreSQL", color: "#4169E1", icon: "SiPostgresql" },
+  { name: "MongoDB", color: "#47A248", icon: "SiMongodb", category: "Databases", usedIn: ["BigBlue Logistics"] },
+  { name: "MySQL", color: "#4479A1", icon: "SiMysql", category: "Databases", usedIn: ["CTU Library"] },
+  { name: "PostgreSQL", color: "#4169E1", icon: "SiPostgresql", category: "Databases", usedIn: ["Jaroché", "Telpro"] },
   // Languages
-  { name: "JavaScript", color: "#F7DF1E", icon: "SiJavascript" },
-  { name: "TypeScript", color: "#3178C6", icon: "SiTypescript" },
+  { name: "JavaScript", color: "#F7DF1E", icon: "SiJavascript", category: "Languages", usedIn: ["Ping Pong", "Tic-Tac-Toe", "CTU Library", "LOT Realty"] },
+  { name: "TypeScript", color: "#3178C6", icon: "SiTypescript", category: "Languages", usedIn: ["Ka-Pow", "Note App"] },
   // Tools
-  { name: "Git", color: "#F05032", icon: "SiGit" },
-  { name: "GitHub", color: "#6e40c9", icon: "SiGithub" },
-  { name: "Figma", color: "#F24E1E", icon: "SiFigma" },
+  { name: "Git", color: "#F05032", icon: "SiGit", category: "Tools", usedIn: everyProject },
+  { name: "GitHub", color: "#181717", icon: "SiGithub", category: "Tools", usedIn: everyProject },
+  // TODO(Carl): fill in where Figma was used
+  { name: "Figma", color: "#F24E1E", icon: "SiFigma", category: "Tools", usedIn: [] },
+];
+
+export const alsoWorkedWith = [
+  "PHP",
+  "Laravel",
+  "Java",
+  "Electron",
+  "Prisma",
+  "Stripe",
+  "Firebase",
+  "REST APIs",
+  "n8n",
+  "WordPress",
+  "Claude Code",
+  "shadcn/ui",
 ];
 
 export const experiences = [
@@ -210,7 +243,111 @@ export const heroLabels = {
   stackLabel: "TECH STACK:",
   stackItems: ["REACT", "NEXT.JS", "NODE"],
   cta: { text: "VIEW RECENT WORK", href: "#projects" },
+  cv: {
+    text: "Download CV",
+    href: "/Carl_Anthony_Dayoc_Developer_Resume.pdf",
+    mobileHref: "/CarlAnthonyDayoc_Resume.pdf",
+  },
+  scroll: "Scroll",
   subtitle: "( DEVELOPER )",
+  photoAlt:
+    "Side profile of Carl Anthony Dayoc in a black t-shirt, his face lit by warm light against a sage-grey wall",
+};
+
+// Section copy. Headings are split so one word can be set in the
+// serif-italic accent: { before, accent, after }.
+export const sectionCopy = {
+  about: {
+    eyebrow: "( About )",
+    heading: {
+      before: "I build applications that bring ",
+      accent: "your ideas",
+      after: " to life",
+    },
+    cta: "Get in touch",
+  },
+  services: {
+    eyebrow: "( Services )",
+    heading: { before: "Services", accent: "", after: "" },
+    learnMore: "Learn more",
+  },
+  skills: {
+    eyebrow: "( Skills )",
+    heading: { before: "What I ", accent: "build", after: " with" },
+    // {count} is replaced with the number of core skills
+    intro:
+      "{count} core technologies across six layers, each linked to the projects and jobs where I've actually used it.",
+    filterLabel: "Filter technologies by category",
+    allLabel: "All",
+    usedInLabel: "Used in",
+    placeSingular: "place",
+    placePlural: "places",
+    emptyUsedIn: "Not linked to a project yet",
+    alsoLabel: "Also worked with:",
+  },
+  projects: {
+    eyebrow: "( Selected work )",
+    heading: { before: "Recent ", accent: "projects", after: "" },
+    intro:
+      "A curated selection of recent builds — from polished UI experiments to full-stack production applications.",
+    featuredLabel: "Featured",
+    projectLabel: "Project",
+    defaultYear: "2025",
+    defaultCategory: "Personal",
+    liveSite: "Live site",
+    liveShort: "Live",
+    github: "GitHub",
+    viewDetails: "View details",
+    detail: {
+      technologies: "Technologies",
+      links: "Links",
+      overview: "Overview",
+      previous: "Previous project",
+      next: "Next project",
+      close: "Close project details",
+      previousImage: "Previous image",
+      nextImage: "Next image",
+      goToImage: "Go to image",
+      screenshot: "screenshot",
+    },
+  },
+  process: {
+    eyebrow: "( Process )",
+    heading: { before: "My ", accent: "process", after: "" },
+  },
+  journey: {
+    eyebrow: "( Experience )",
+    heading: { before: "Where I've ", accent: "worked", after: "" },
+    moreLabel: "More details",
+  },
+  contact: {
+    eyebrow: "( Contact )",
+    heading: { before: "Let's work ", accent: "together", after: "" },
+    emailLabel: "Email me",
+    socialsLabel: "Elsewhere",
+    socials: { github: "GitHub", linkedin: "LinkedIn", twitter: "X (Twitter)" },
+    form: {
+      name: "Name",
+      email: "Email",
+      subject: "Subject",
+      message: "Message",
+      send: "Send message",
+      sending: "Sending…",
+      success: "Message sent. I'll get back to you soon.",
+      error: "Couldn't send that. Please try again, or email me directly.",
+    },
+  },
+  footer: {
+    copyright: "© 2026 Carl Anthony Dayoc",
+    backToTop: "Back to top",
+  },
+};
+
+export const lampCopy = {
+  toLight: "Pull the lamp string to switch to light mode",
+  toDark: "Pull the lamp string to switch to dark mode",
+  hintOn: "Pull · lights on",
+  hintOff: "Pull · lights off",
 };
 
 export const services = [

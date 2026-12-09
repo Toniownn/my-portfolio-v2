@@ -1,235 +1,203 @@
 import { motion } from "framer-motion";
 import { ArrowDownRight, Download } from "lucide-react";
-import { heroLabels } from "@/lib/data";
+import { heroLabels, siteConfig } from "@/lib/data";
+import { cn } from "@/lib/utils";
 import heroImage from "@/assets/images/me.png";
+
+const EASE = [0.2, 0.7, 0.2, 1];
 
 const fade = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.8, ease: "easeOut" } },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
+  visible: { opacity: 1, transition: { duration: 0.9, ease: EASE } },
 };
 
 const stagger = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
+  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.5 } },
+};
+
+/* Square button: mono label + 34px filled icon box. Inverts on hover. */
+const HeroButton = ({ href, download, label, icon, className = "" }) => {
+  const Icon = icon;
+  return (
+  <a
+    href={href}
+    download={download}
+    className={cn(
+      "group/btn inline-flex items-center gap-4 border border-hero-ink/60 p-1 pl-4 text-hero-ink transition-colors duration-300 ease-editorial hover:bg-hero-ink hover:text-background focus-visible:bg-hero-ink focus-visible:text-background",
+      className
+    )}
+  >
+    <span className="label-mono whitespace-nowrap">{label}</span>
+    <span
+      aria-hidden="true"
+      className="flex size-[34px] shrink-0 items-center justify-center bg-hero-ink text-background transition-colors duration-300 ease-editorial group-hover/btn:bg-background group-hover/btn:text-hero-ink group-focus-visible/btn:bg-background group-focus-visible/btn:text-hero-ink"
+    >
+      <Icon size={14} strokeWidth={1.5} />
+    </span>
+  </a>
+  );
 };
 
 const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden min-h-[100svh]"
-      style={{ backgroundColor: "var(--hero-bg)" }}
+      className="group relative h-[100svh] min-h-[620px] overflow-hidden text-hero-ink [background:var(--hero-bg)]"
     >
+      {/* ── Photo: bottom-centred, edges melt into the wall ── */}
+      <div className="absolute inset-x-0 bottom-0 z-10 flex h-[76%] max-h-[680px] justify-center">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.4, ease: EASE }}
+          className="hero-photo-mask h-full aspect-[746/1294]"
+        >
+          <img
+            src={heroImage}
+            alt={heroLabels.photoAlt}
+            width={746}
+            height={1294}
+            fetchPriority="high"
+            className="block h-full w-full origin-bottom object-contain object-bottom transition-transform duration-[1400ms] ease-[ease] group-hover:scale-[1.015] motion-reduce:group-hover:scale-100"
+          />
+        </motion.div>
+      </div>
+
+      {/* ── Name: always in front of the photo. On phones it starts below the
+            hanging lamp; from 640px up, 8.5vw keeps it clear of the shade. ── */}
+      <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--nav-h)+128px)] z-20 flex flex-col items-center px-4 text-center sm:top-[calc(var(--nav-h)+clamp(20px,4vh,48px))]">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
+          className="label-mono mb-3 md:mb-5"
+        >
+          {heroLabels.subtitle}
+        </motion.p>
+        <motion.h1
+          initial={{ opacity: 0, y: "0.35em" }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, ease: EASE }}
+          className="font-condensed text-[clamp(44px,8.5vw,156px)] font-normal uppercase leading-[0.92] tracking-[-0.045em]"
+        >
+          {siteConfig.heroName.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </motion.h1>
+      </div>
+
+      {/* ── Corner & edge labels ── */}
       <motion.div
         initial="hidden"
         animate="visible"
         variants={stagger}
-        className="relative w-full h-[100svh]"
+        className="pointer-events-none absolute inset-0 z-30 mx-auto max-w-[1400px]"
       >
-        {/* ── Hero Image ── */}
-        <motion.div
-          variants={fadeUp}
-          className="absolute z-10 left-1/2 -translate-x-1/2 w-[50%] sm:w-[38%] md:w-[28%] lg:w-[20%] top-[18%] sm:top-[26%] md:top-[32%] lg:top-[38%] bottom-[14%] sm:bottom-[8%] md:bottom-0"
-          style={{
-            maxWidth: 320,
-            maskImage: `
-              linear-gradient(to bottom, transparent 5%, black 22%, black 92%, transparent 100%),
-              linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%)
-            `,
-            maskComposite: "intersect",
-            WebkitMaskImage: `
-              linear-gradient(to bottom, transparent 5%, black 22%, black 92%, transparent 100%),
-              linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%)
-            `,
-            WebkitMaskComposite: "destination-in",
-          }}
+        {/* Top corners sit below the hanging lamp so the shade never covers them */}
+        <motion.p
+          variants={fade}
+          className="label-mono absolute left-10 top-[calc(var(--nav-h)+190px)] hidden lg:block"
         >
-          <img
-            src={heroImage}
-            alt="Carl Anthony Dayoc"
-            className="w-full h-full object-cover object-top block"
+          {heroLabels.topLeft}
+        </motion.p>
+
+        <motion.p
+          variants={fade}
+          className="label-mono absolute right-10 top-[calc(var(--nav-h)+190px)] hidden items-center gap-2.5 lg:flex"
+        >
+          <span
+            aria-hidden="true"
+            className="size-2 shrink-0 rounded-full bg-ember animate-pulse-slow"
+          />
+          {heroLabels.topRight}
+        </motion.p>
+
+        {/* Centre-right tagline */}
+        <motion.div
+          variants={fade}
+          className="label-mono absolute right-6 top-[46%] hidden text-right leading-[1.9] md:block md:right-10"
+        >
+          {heroLabels.centerRight.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </motion.div>
+
+        {/* Bottom-left lines */}
+        <motion.div
+          variants={fade}
+          className="label-mono absolute bottom-[14%] left-6 hidden max-w-[260px] leading-[1.9] md:block md:left-10"
+        >
+          {heroLabels.bottomLeft.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </motion.div>
+
+        {/* Bottom-right: stack + buttons */}
+        <motion.div
+          variants={fade}
+          className="pointer-events-auto absolute bottom-[10%] right-6 hidden flex-col items-end gap-3 md:flex md:right-10"
+        >
+          <div className="label-mono mb-2 text-right leading-[1.9]">
+            <span className="block opacity-80">{heroLabels.stackLabel}</span>
+            {heroLabels.stackItems.map((item) => (
+              <span key={item} className="block">
+                {item}
+              </span>
+            ))}
+          </div>
+          <HeroButton
+            href={heroLabels.cta.href}
+            label={heroLabels.cta.text}
+            icon={ArrowDownRight}
+          />
+          <HeroButton
+            href={heroLabels.cv.href}
+            download
+            label={heroLabels.cv.text}
+            icon={Download}
           />
         </motion.div>
 
-        {/* ── Name + Subtitle (z-20) ── */}
+        {/* Mobile buttons: on a backing so they stay legible over the photo */}
         <motion.div
           variants={fade}
-          className="absolute inset-x-0 z-20 pointer-events-none flex flex-col items-center text-center px-4"
-          style={{ top: "clamp(6%, 10vw, 12%)" }}
+          className="pointer-events-auto absolute inset-x-4 bottom-[3%] flex flex-col items-stretch gap-2 sm:flex-row sm:justify-center md:hidden"
         >
-          <h1
-            className="font-condensed font-extralight uppercase hero-heading"
-            style={{
-              fontSize: "clamp(2.4rem, 8vw, 8rem)",
-              lineHeight: 0.95,
-              letterSpacing: "-0.01em",
-            }}
-          >
-            <span className="block">CARL ANTHONY</span>
-            <span className="block">DAYOC</span>
-          </h1>
-
-          <span
-            className="font-condensed font-extralight uppercase hero-heading mt-2"
-            style={{
-              fontSize: "clamp(1.1rem, 3.5vw, 3.2rem)",
-              lineHeight: 1,
-              letterSpacing: "0.04em",
-            }}
-          >
-            {heroLabels.subtitle}
-          </span>
+          <HeroButton
+            href={heroLabels.cta.href}
+            label={heroLabels.cta.text}
+            icon={ArrowDownRight}
+            className="justify-between bg-background/80 backdrop-blur-sm"
+          />
+          <HeroButton
+            href={heroLabels.cv.mobileHref}
+            download
+            label={heroLabels.cv.text}
+            icon={Download}
+            className="justify-between bg-background/80 backdrop-blur-sm"
+          />
         </motion.div>
 
-        {/* ── Corner & Edge Labels (z-30) ── */}
-        <div className="absolute inset-0 z-30 max-w-[1400px] mx-auto px-6 md:px-10">
-          {/* Top-left: (FULL-STACK) */}
+        {/* Scroll cue */}
+        <motion.div
+          variants={fade}
+          className="absolute bottom-[4%] left-6 hidden flex-col items-center gap-2 md:flex md:left-10"
+          aria-hidden="true"
+        >
+          <span className="label-mono text-[10px]">{heroLabels.scroll}</span>
           <motion.span
-            variants={fade}
-            className="absolute top-[10%] left-6 md:left-10 font-editorial text-[11px] md:text-[13px] tracking-[0.15em] uppercase hero-label hidden lg:inline"
-          >
-            {heroLabels.topLeft}
-          </motion.span>
-
-          {/* Top-right: (AVAILABLE FOR HIRE) */}
-          <motion.span
-            variants={fade}
-            className="absolute top-[10%] right-6 md:right-10 font-editorial text-[13px] tracking-[0.15em] uppercase hero-label hidden lg:inline"
-          >
-            {heroLabels.topRight}
-          </motion.span>
-
-          {/* Center-right: tagline */}
-          <motion.div
-            variants={fade}
-            className="absolute right-6 md:right-10 text-right hidden md:block font-editorial text-[15px] italic tracking-[0.05em] hero-label-strong leading-relaxed"
-            style={{ top: "38%" }}
-          >
-            {heroLabels.centerRight.map((line) => (
-              <div key={line}>{line}</div>
-            ))}
-          </motion.div>
-
-          {/* Bottom-left: description */}
-          <motion.div
-            variants={fade}
-            className="absolute bottom-[12%] left-6 md:left-10 max-w-[320px] hidden md:block font-editorial text-[13px] italic tracking-[0.05em] hero-label leading-[1.7]"
-          >
-            {heroLabels.bottomLeft.map((line) => (
-              <div key={line}>{line}</div>
-            ))}
-          </motion.div>
-
-          {/* Bottom-right: stack + CTA */}
-          <motion.div
-            variants={fade}
-            className="absolute bottom-[10%] right-6 md:right-10 hidden md:flex flex-col items-end gap-5"
-          >
-            <div className="text-right leading-[1.9]">
-              <div className="font-editorial text-[12px] tracking-[0.18em] uppercase hero-label-muted mb-1">
-                {heroLabels.stackLabel}
-              </div>
-              {heroLabels.stackItems.map((item) => (
-                <div
-                  key={item}
-                  className="font-editorial text-[12px] tracking-[0.12em] uppercase hero-label-strong"
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-
-            {/* CTA pill button */}
-            <a
-              href={heroLabels.cta.href}
-              className="hero-cta flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 group transition-all duration-300"
-            >
-              <span className="font-editorial text-[12px] tracking-[0.15em] uppercase hero-label-strong group-hover:opacity-100 transition-colors">
-                {heroLabels.cta.text}
-              </span>
-              <span className="hero-cta-icon w-8 h-8 rounded-full flex items-center justify-center transition-all">
-                <ArrowDownRight size={14} />
-              </span>
-            </a>
-            <a
-              href="/Carl_Anthony_Dayoc_Developer_Resume.pdf"
-              download
-              className="hero-cta flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 group transition-all duration-300"
-            >
-              <span className="font-editorial text-[12px] tracking-[0.15em] uppercase hero-label-strong group-hover:opacity-100 transition-colors">
-                Download CV
-              </span>
-              <span className="hero-cta-icon w-8 h-8 rounded-full flex items-center justify-center transition-all">
-                <Download size={14} />
-              </span>
-            </a>
-          </motion.div>
-
-          {/* Mobile CTA — centered bottom, above image */}
-          <motion.div
-            variants={fade}
-            className="absolute bottom-[3%] left-4 right-4 z-40 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 md:hidden"
-          >
-            <a
-              href={heroLabels.cta.href}
-              className="hero-cta flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 group transition-all duration-300 whitespace-nowrap"
-            >
-              <span className="font-editorial text-[11px] sm:text-[12px] tracking-[0.12em] sm:tracking-[0.15em] uppercase hero-label-strong group-hover:opacity-100 transition-colors">
-                {heroLabels.cta.text}
-              </span>
-              <span className="hero-cta-icon w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all shrink-0">
-                <ArrowDownRight size={13} />
-              </span>
-            </a>
-            <a
-              href="/CarlAnthonyDayoc_Resume.pdf"
-              download
-              className="hero-cta flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 group transition-all duration-300 whitespace-nowrap"
-            >
-              <span className="font-editorial text-[11px] sm:text-[12px] tracking-[0.12em] sm:tracking-[0.15em] uppercase hero-label-strong group-hover:opacity-100 transition-colors">
-                Download CV
-              </span>
-              <span className="hero-cta-icon w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all shrink-0">
-                <Download size={13} />
-              </span>
-            </a>
-          </motion.div>
-
-          {/* Scroll indicator — subtle, bottom-left */}
-          <motion.div
-            variants={fade}
-            className="absolute bottom-[4%] left-6 md:left-10 hidden md:flex flex-col items-center gap-2"
-          >
-            <span className="font-editorial text-[10px] tracking-[0.2em] uppercase hero-label-muted">
-              Scroll
-            </span>
-            <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <svg
-                width="1"
-                height="36"
-                viewBox="0 0 1 36"
-                className="hero-label-muted"
-              >
-                <line
-                  x1="0.5"
-                  y1="0"
-                  x2="0.5"
-                  y2="36"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                />
-              </svg>
-            </motion.div>
-          </motion.div>
-        </div>
+            className="block h-9 w-px bg-hero-ink/70"
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: EASE }}
+          />
+        </motion.div>
       </motion.div>
     </section>
   );
